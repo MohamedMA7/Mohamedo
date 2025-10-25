@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>الخيال الرقمي - تصميم عصري</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --accent-color: #fd79a8;
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            --dark-gradient: linear-gradient(135deg, #5c4bd1, #e84393);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        section {
+            margin-top: 6rem;
+            margin-bottom: 6rem;
+        }
+        
+        /* تحسين الشريط العلوي */
+        .nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            box-shadow: var(--card-shadow);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .header {
+            font-size: 1.7rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .projects {
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            color: var(--dark-color);
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+        }
+        
+        .projects:hover {
+            color: var(--primary-color);
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .projects.active {
+            color: var(--primary-color);
+            background: rgba(108, 92, 231, 0.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        /* تحسين القسم الرئيسي */
+        .main {
+            text-align: center;
+            margin-top: 15%;
+            padding: 0 20px;
+        }
+        
+        .main .word {
+            font-weight: 900;
+            font-size: 4rem;
+            background: var(--dark-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .main p {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        .main .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .main a {
+            background: var(--dark-gradient);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--light-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .main a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4);
+        }
+        
+        .main .border {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .main .border:hover {
+            background: var(--dark-gradient);
+            color: var(--light-color);
+        }
+        
+        /* تحسين قسم من نحن */
+        .section-two {
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 0 auto 2.5rem;
+            border-radius: 2px;
+        }
+        
+        .section-two .content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: right;
+        }
+        
+        .section-two h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .section-two p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        /* تحسين قسم الخدمات */
+        .section-three {
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: var(--light-color);
+            padding: 40px 30px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            z-index: 2;
+        }
+        
+        .card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .card p {
+            color: #555;
+        }
+        
+        /* تحسين قسم أعمالنا */
+        .section-four {
+            background: var(--dark-color);
+            text-align: center;
+            padding: 5rem 20px;
+        }
+        
+        .section-four .section-title {
+            color: var(--light-color);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-buttons a {
+            background: transparent;
+            text-decoration: none;
+            color: var(--light-color);
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .filter-buttons a:hover,
+        .filter-buttons a.active {
+            background: var(--dark-gradient);
+            border-color: transparent;
+        }
+        
+        /* تحسين قسم فريقنا */
+        .section-five {
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .team-member {
+            display: inline-block;
+            margin: 0 20px;
+            text-align: center;
+        }
+        
+        .team-member img {
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 5px solid var(--light-color);
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .team-member img:hover {
+            transform: scale(1.05);
+        }
+        
+        .team-member h2 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .team-member p {
+            color: #777;
+        }
+        
+        /* تحسين قسم اتصل بنا */
+        .section-six {
+            background: var(--dark-gradient);
+            padding: 5rem 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-six .section-title {
+            color: var(--light-color);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            color: var(--light-color);
+        }
+        
+        .contact-item {
+            margin-bottom: 2rem;
+            text-align: right;
+        }
+        
+        .contact-item h2 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: rgba(255, 255, 255, 0.8);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: var(--dark-gradient);
+            color: var(--light-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* تحسين الفوتر */
+        footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .main .word {
+                font-size: 3rem;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main .word {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .main .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .main a {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav {
+                padding: 12px 20px;
+            }
+            
+            .header {
+                font-size: 1.4rem;
+            }
+            
+            .main .word {
+                font-size: 2rem;
+            }
+            
+            .main p {
+                font-size: 1.1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="header">
+            <i class="fas fa-magic"></i>
+            الخيال الرقمي
+        </div>
+        <div class="nav-links">
+            <a class="projects active" href="#">الرئيسية</a>
+            <a class="projects" href="#">عنا</a>
+            <a class="projects" href="#">خدماتنا</a>
+            <a class="projects" href="#">اعمالنا</a>
+            <a class="projects" href="#">فريقنا</a>
+            <a class="projects" href="#">تواصل معنا</a>
+        </div>
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+    
+    <section class="main">
+        <h1 class="word">نبتكر خيالية</h1>
+        <p>نحول أفكارك إلى واقع رقمي مذهل بلمسة إبداعية</p>
+        <div class="buttons">
+            <a href="#section-four">اعمالنا</a>
+            <a class="border" href="#">تواصل معنا</a>
+        </div>
+    </section>
+    
+    <section class="section-two">
+        <h1 class="section-title">من <span>نحن</span></h1>
+        <div class="divider"></div>
+        <div class="content">
+            <h2>فريق من المبدعين</h2>
+            <p>نحن مجموعة من المصممين والمطورين الذين يحولون الأفكار إلى واقع مذهل. نؤمن بأن التصميم الجيد ليس جميلاً فحسب، بل يجب أن يكون وظيفياً وسلساً في الاستخدام. نعمل مع أحدث التقنيات وأساليب التصميم الحديثة لتقديم حلول رقمية مبتكرة تلبي احتياجات عملائنا.</p>
+        </div>
+    </section>
+    
+    <section class="section-three">
+        <h1 class="section-title">خدمات<span>نا</span></h1>
+        <div class="divider"></div>
+        <div class="grid">
+            <div class="card">
+                <h1>تطوير ويب</h1>
+                <p>بناء مواقع وتطبيقات ويب متكاملة وسريعة مع أفضل معايير الجودة والأداء.</p>
+            </div>
+            <div class="card">
+                <h1>تصميم جرافيك</h1>
+                <p>تصميمات إبداعية تلبي احتياجاتك وتبرز هويتك البصرية بشكل فريد ومميز.</p>
+            </div>
+            <div class="card">
+                <h1>تصميم متجاوب</h1>
+                <p>تصاميم تتكيف مع جميع أحجام الشاشات لضمان تجربة مستخدم مثالية.</p>
+            </div>
+            <div class="card">
+                <h1>الوسائط المتعددة</h1>
+                <p>إنتاج محتوى مرئي وصوتي عالي الجودة لتعزيز علامتك التجارية.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section-four" id="section-four">
+        <h1 class="section-title">أعمال<span>نا</span></h1>
+        <div class="divider"></div>
+        <div class="filter-buttons">
+            <a href="#" class="active">الكل</a>
+            <a href="#">مواقع ويب</a>
+            <a href="#">تصميم جرافيك</a>
+        </div>
+        <!-- سيتم إضافة معرض الأعمال هنا -->
+    </section>
+    
+    <section class="section-five">
+        <h1 class="section-title">فريق<span>نا</span></h1>
+        <div class="divider"></div>
+        <div class="team-member">
+            <a href="https://ma7.netlify.app">
+                <img src="https://lh3.googleusercontent.com/fife/ALs6j_Eld7nzwitnYDb3Gr70Hksm1hEMvq_G5J-TahmOXmRWyZqLZt0ZZ_GeXfocE8jVNEN8Phy4IYeufVLFy3dHkRFszZ9yBDUVEL8jkBIBPqk1kDcePirHvFg6oUVla4YyBq9vzS3lqr83TH4hCvqbGFhCLbmkgH-DXRNOlNiVoVIJnRK1UrWaeYFXy2VdeUlqqm7mMTKHf0aOHdgcC986eXeh4SahDpm_5ZZoPt-MeVi2tdN-CtjPLbQZrjjWpwx_kAPE78WcYtDTBb8XPTJIMmZFCnKKf464ltZZZmZFV3O-G-btV_GK9KCSdNENpsHY37Ksr5vAL2PVzyknSk38K1WjIYOP4RKQiPz9509b7T8G6Ybg1njVz-4qVMFPlgmmdf8EkYZ5LhGArXTxhPLUcZ9YEPWgHMJ58CmTG5VzrcA-rYjtPN75vBlgTVJ6HNhI6osWfJNb6orMcen2SXbuq7cYJXq-jP0LhSfsOlGUAegpM_8LP-oWcWjfJQH_EI-qd--TCAnEu5HeP1G0htfuMe7hZ9X71ppghQ0IcrJuyX2fbpeYsdANfEswOTgS0-9HqWOZZ7-HKT5nzCKUcGW2TWPbXZ-jW87Hm96pwJRD6l3IiK951nv0yQLgKaVCdnDBhtfApygSqElc3W6w11SH5unPTZavwAjNXtwW4TwThlLuEQGdKTL1vJCugvdJkoi0ndHOaWpC-Yfe1X7le3BWoU33PD37JRznX-OT1mKqr0pZJiNDRHe085b0rmmnyYaOqK_PtJAAWVmIaNNL2u6BCmflBjEvkTdwr_gxsCLXna61O48X_XoZ2_6n0QSI29T48S627itNieaN_C9Zf7Z-fgubPPrOVRAR9pLUbR0Ph0T4z7DEZKKsinvv1zA69UcGghdK2bhj-66lQTive4jvCSJenAq01XdGTf-JtP4JBmEkGLJsheLmm6jIklXQSB1afFjxT2jthf56Fg1O9hlm7B3WLpNdt5rbpw8nRjI-3YjZUcjGHkYSz7rhmK30AtikYEF7gvl7hwcjvKLronKPvut1m67wzPXOyhguoy4rioJIGsH5zfLnzKCefpe5wo0VszIDgwz4l6wMuBjip9YjLQapfC4Hd_GL5eY3lr3cMNKUpcqw3cPYhQIkOpbZ7O73Mp-T_JMOde9CBLsoEEt16BOvZm5l3vnoonF2AInDO2_nHbLz9KKEpDOjJi2I5Ik6krQscxVw0HIFXant8_8buTn-lKpvDFettWBqwVGda4CFIzCgQa4pFwP4oPpHMORzfZcmkuNT6sheCItBaMEF7syteT6GGlcrb8K_iMKxOKRVzxxSuADeoLF6d99ZjQYgJT-eb4wJLfYTT_tSNicFeRYAqgQT5tQCc5D2k3Bm1kakq82JnNm4T3b1l0KSE2lomdmjb5dq9Dx-8yRB5JXk6__PQn3TFNw6aVKt2rsF5uCg06HDWaKgg5cQ8jq6goigVDRlwfwiWRS_mt-VB4-Oc4yVK_2-akCozkkKZqq3DY2h497CPlMUKTh_sbDcxtwlgO-RvqZ4Z9AK0ozQjjHq2qs5ZdAfPG93Y53WNnVaq4TtTk2ZJFH0cWluTpfbZ4fktpeS6as-Q8GQ4nFsblqnxRv4u6afpX5cwaEEEWTD_YMM82XPg-RVrFxNxQ=w262-h196-p-k-nu" alt="Mohamed Ahmed">
+            </a>
+            <h2>محمد أحمد</h2>
+            <p>مصمم جرافيك ومطور ويب</p>
+        </div>
+    </section>
+    
+    <section class="section-six">
+        <h1 class="section-title">اتصل <span>بنا</span></h1>
+        <div class="divider"></div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h2>العنوان</h2>
+                    <p>123 شارع المدينة، الرياض، المملكة العربية السعودية</p>
+                </div>
+                <div class="contact-item">
+                    <h2>الهاتف</h2>
+                    <p>+201120538466</p>
+                </div>
+                <div class="contact-item">
+                    <h2>البريد الإلكتروني</h2>
+                    <p>12molotfy12345@gmail.com</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="اسمك الكريم" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="رسالتك" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div>developed by MohamedAhmed €MA7]  المتنبي</div>
+    </footer>
+
+    <script>
+        // إضافة تفاعلية بسيطة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تفعيل الروابط في القائمة
+            const navLinks = document.querySelectorAll('.projects');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // تفعيل أزرار التصفية
+            const filterButtons = document.querySelectorAll('.filter-buttons a');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // تفعيل القائمة المتنقلة
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinksContainer = document.querySelector('.nav-links');
+            
+            mobileMenu.addEventListener('click', function() {
+                navLinksContainer.style.display = navLinksContainer.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // إغلاق القائمة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.nav')) {
+                    navLinksContainer.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
